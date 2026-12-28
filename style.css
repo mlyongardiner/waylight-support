@@ -1,0 +1,33 @@
+/* Waylight's own look: the app's navy paper, with the globe at night above the support page. */
+:root{color-scheme:dark;--paper:#141A3C;--words:#fff;--quiet:rgba(255,255,255,.85);--line:rgba(255,255,255,.16);--well:rgba(255,255,255,.1)}
+*{box-sizing:border-box}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--words);font:17px/1.5 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif}
+.sky{height:clamp(200px,34vh,360px);background:url(globe.jpg) center/auto 100% no-repeat,linear-gradient(#060914,#151C3C)}
+main{padding:24px 24px calc(48px + env(safe-area-inset-bottom));background:var(--paper)}
+.sky+main{position:relative;margin-top:-28px;border-radius:28px 28px 0 0}
+.page{max-width:640px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;margin-bottom:20px}
+.mark{font-weight:600;color:var(--quiet)}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{display:flex;align-items:center;min-height:44px;padding:4px 16px;border-radius:22px;font-size:15px;font-weight:600;text-decoration:none}
+nav a[aria-current]{background:var(--well)}
+h1{margin:0 0 12px;font-weight:700;font-stretch:125%;font-size:32px;line-height:1.15;text-wrap:balance}
+h2{margin:36px 0 10px;font-size:20px;line-height:1.25;font-weight:600}
+h3{margin:24px 0 8px;font-size:17px;font-weight:600}
+p{margin:0 0 12px}
+ul{margin:0 0 12px;padding-left:20px}
+li{margin:8px 0}
+a{color:inherit;text-underline-offset:3px;overflow-wrap:anywhere}
+.button{display:flex;align-items:center;justify-content:center;min-height:50px;padding:10px 20px;margin:20px 0;border-radius:28px;background:var(--words);color:var(--paper);font-weight:600;text-align:center;text-decoration:none;transition:transform .2s ease-out}
+.button:active{transform:scale(.97)}
+a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.group{background:var(--well);border-radius:16px;padding:0 16px}
+details+details{border-top:1px solid var(--line)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:12px 0;font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:8px;height:8px;margin-right:4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
+details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+details p{margin:0 0 16px;color:var(--quiet)}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--quiet)}
+@media (prefers-reduced-motion:reduce){.button{transition:none}.button:active{transform:none;opacity:.75}}
